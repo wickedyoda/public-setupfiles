@@ -4,11 +4,15 @@
 # Exclude the .git directory — it is git metadata, not tracked source.
 # TruffleHog can find credentials (e.g. tokens in .git/config from CI checkout)
 # that are not part of the repository content.
-.git/.*
-.git$
+#
+# The dot is escaped and the match is anchored to a complete path component, so
+# only a real ".git" directory is skipped. An unanchored pattern also matches
+# ordinary paths such as "digit/config" or "legit/config", silently removing
+# real source files from secret scanning.
+(^|/)\.git(/|$)
 
 # Exclude Pi-hole blocklist files — they contain domain names from public
 # blocklists that routinely match secret detector patterns (e.g. hex strings
 # in subdomains matching Datadog API key/token detectors). These are data
 # files, not source code, and no real secrets should be stored here.
-pihole/combined_list\.txt
+(^|/)pihole/combined_list\.txt$
