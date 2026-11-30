@@ -1,14 +1,34 @@
+# GL.iNet security incident (CSA-2026-01) — attacker infrastructure
+#
+# Source: https://github.com/RemoteToHome-io/gl-security-incident-2026
+#         docs/attacker-infrastructure.md, docs/takedown.md (read 2026-11-30)
+#
+# Format: one blockable entry per line. Lines starting with '#' are comments and are
+# skipped by DNS blocklist importers (Technitium, Pi-hole, AdGuard Home).
+#
+# Status checked 2026-11-30 19:45 UTC:
+#   8 server hostnames below still resolve, all behind Cloudflare (104.21.x / 172.67.x).
+#   gl-inet.top is suspended and returns NXDOMAIN.
+#   Re-check before relying on this list; domains can be re-registered.
+
+# ---- Addresses used by the remote shell (19-20 November) ----
 170.39.226.219
 170.39.226.0/24
-65.20.71.131
+
+# ---- KVM implant servers ----
 66.245.219.252
-gl-inet.top
+65.20.71.131
+
+# ---- Domains (blocking the apex covers its subdomains) ----
 adguardns.com
 adguardns.org
 adsanalypro.com
 adxinsight.com
 lede-openproject.org
 openwrt-project.org
+gl-inet.top
+
+# ---- Server hostnames (explicit, for hosts that match on FQDN) ----
 cdn.adguardns.com
 cdn.adguardns.org
 cdn.adxinsight.com
@@ -17,3 +37,17 @@ cdn.openwrt-project.org
 up.adguardns.com
 up.adguardns.org
 up.adsanalypro.com
+
+# ---- Detection only: do NOT block ----
+# api.trongrid.io is a legitimate public TRON blockchain API. The KVM implant queried it
+# roughly 1,000 times in 36 hours; a KVM has no reason to. Alert on lookups, do not block.
+# api.trongrid.io
+#
+# Host indicators from the older backdoor (check the filesystem, not DNS):
+#   /bin/ulogd                loader, Lua bytecode, 33,722 or 35,745 bytes
+#   /usr/bin/monitord         the stock Lua interpreter, renamed
+#   /usr/sbin/ujaild          second stage, aarch64
+#   dropbeard                 second stage, mips little-endian
+#   nftd                      second stage, mips big-endian
+#   mwan3rtmond               second stage, armv7l
+#   /etc/init.d/urandom_seed  modified: starts monitord and re-starts the chain
