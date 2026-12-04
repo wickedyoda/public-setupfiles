@@ -12,6 +12,10 @@
 #   Re-check before relying on this list; domains can be re-registered.
 
 # ---- Addresses used by the remote shell (19-20 November) ----
+# GL.iNet states that connections to 170.39.226.219 between 2026-11-20 19:13 and 2026-11-21 12:57 UTC
+# were its own repair work. The address was documented as attacker infrastructure before that window
+# (remote shells observed from 20:06 UTC on 20 November), and GL.iNet has not said it owns the address.
+# Keep it blocked; do not describe it as unambiguously hostile.
 170.39.226.219
 170.39.226.0/24
 
