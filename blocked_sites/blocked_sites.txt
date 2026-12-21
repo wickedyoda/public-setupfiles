@@ -1,0 +1,29 @@
+# Blocked sites - pulled from flint4 (wickedyoda-home, GL-BE14000, firmware 4.11.0)
+# Source on router: /etc/config/gl_dpi_content_protection (uci: gl_dpi_content_protection.content_protection)
+# Pulled: 2026-12-21 UTC
+# Entries: 23 (verbatim from the router's DPI content-protection block list; domains and IP/CIDR)
+# Categories also enabled on the router: gambling, malware
+# Blocked app layers (DPI): see blocked_apps.txt in this directory
+170.39.226.219
+170.39.226.0/24
+65.20.71.131
+66.245.219.252
+gl-inet.top
+adguardns.com
+adguardns.org
+adsanalypro.com
+adxinsight.com
+lede-openproject.org
+openwrt-project.org
+cdn.adguardns.com
+cdn.adguardns.org
+cdn.adxinsight.com
+cdn.lede-openproject.org
+cdn.openwrt-project.org
+up.adguardns.com
+up.adguardns.org
+up.adsanalypro.com
+169.238.143.131
+api.astrowarp.net
+astrowarp.net
+goodcloud.xyz
